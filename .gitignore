@@ -4,6 +4,7 @@ dist-demo/
 .build/
 .npm-cache/
 .edge-profile/
+.cnb-token
 coverage/
 *.log
 .DS_Store
