@@ -8,6 +8,7 @@
 
 WebGL2 · TypeScript · 分块实例化 · 自适应分辨率 · 按需渲染 · MIT
 
+### demo: https://zsjs.shihaoran.cn
 </div>
 
 ---
