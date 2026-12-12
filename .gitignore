@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-demo/
+.build/
+.npm-cache/
+.edge-profile/
+coverage/
+*.log
+.DS_Store
+screenshots/

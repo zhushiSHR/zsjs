@@ -1,0 +1,69 @@
+{
+  "name": "zsjs",
+  "version": "0.1.0",
+  "description": "ZSjs - a high-efficiency, low-footprint Web 3D component built on Three.js",
+  "type": "module",
+  "license": "MIT",
+  "author": "ZSjs contributors",
+  "sideEffects": false,
+  "main": "./dist/zsjs.js",
+  "module": "./dist/zsjs.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/zsjs.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "ARCHITECTURE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "threejs",
+    "three",
+    "webgl",
+    "3d",
+    "webgl2",
+    "instancing",
+    "performance",
+    "web-component"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && npm run typecheck && npm run build:lib && npm run build:demo",
+    "build:lib": "tsc -p tsconfig.build.json && rollup -c rollup.config.mjs",
+    "build:demo": "tsc -p tsconfig.demo.json && rollup -c rollup.demo.config.mjs && node scripts/copy-demo.mjs",
+    "dev": "npm run build && node scripts/serve.mjs --root dist-demo --port 4173",
+    "preview": "node scripts/serve.mjs --root dist-demo --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node .build/test/tests/all.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0 <1.0.0",
+    "@types/three": ">=0.170.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@types/node": "^24.10.1",
+    "@types/three": "^0.187.0",
+    "rollup": "^4.70.2",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

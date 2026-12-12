@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04080a" />
+    <title>ZSjs — 下一代 Web 3D 组件</title>
+    <meta
+      name="description"
+      content="ZSjs 是建立在 Three.js 之上的高性能 Web 3D 运行时：分块实例化、自适应分辨率、按需渲染与低硬件占用。"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <zs-viewer
+        id="viewer"
+        quality="auto"
+        render-mode="continuous"
+        background="#04080a"
+        aria-label="ZSjs 高性能三维城市演示"
+      ></zs-viewer>
+
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="brand" aria-label="ZSjs 项目介绍">
+        <div class="brand-head">
+          <span class="logo">ZS<span>js</span></span>
+          <span class="version">v0.1.0</span>
+        </div>
+        <p class="eyebrow">NEXT-GEN WEB 3D / BUILT ON THREE.JS</p>
+        <h1>把整座城市，<br /><em>塞进一次心跳。</em></h1>
+        <p class="lede">
+          实例化、空间分块剔除、自适应分辨率与按需渲染。ZSjs
+          用更少的绘制和更低的像素预算，把复杂 3D 留在低功耗设备上。
+        </p>
+        <ul class="chips" aria-label="核心能力">
+          <li>CHUNKED INSTANCING</li>
+          <li>ADAPTIVE DPR</li>
+          <li>RENDER ON DEMAND</li>
+        </ul>
+      </header>
+
+      <aside class="hud" aria-label="实时渲染遥测">
+        <div class="hud-head">
+          <span class="telemetry">
+            <i class="live-dot" aria-hidden="true"></i>
+            <span id="status-text">LIVE TELEMETRY</span>
+          </span>
+          <span class="quality-tag" id="quality-tag">HIGH</span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span>FPS</span>
+            <strong id="stat-fps">—</strong>
+          </div>
+          <div class="metric">
+            <span>DRAWS</span>
+            <strong id="stat-draws">—</strong>
+          </div>
+          <div class="metric">
+            <span>TRIANGLES</span>
+            <strong id="stat-triangles">—</strong>
+          </div>
+        </div>
+        <div class="hud-foot">
+          <div><span>DPR</span><b id="stat-dpr">—</b></div>
+          <div><span>INSTANCES</span><b id="stat-instances">—</b></div>
+          <div><span>RUNTIME</span><b>WEBGL2</b></div>
+        </div>
+      </aside>
+
+      <section class="dock" aria-label="演示控制">
+        <div class="control-block">
+          <span class="control-label">质量预设</span>
+          <div class="segmented" role="group" aria-label="质量预设">
+            <button class="seg" type="button" data-quality="auto" aria-pressed="true">自动</button>
+            <button class="seg" type="button" data-quality="eco" aria-pressed="false">节能</button>
+            <button class="seg" type="button" data-quality="balanced" aria-pressed="false">均衡</button>
+            <button class="seg" type="button" data-quality="high" aria-pressed="false">高性能</button>
+          </div>
+        </div>
+        <span class="dock-line" aria-hidden="true"></span>
+        <div class="actions">
+          <button class="action" type="button" id="btn-pause" aria-pressed="false">
+            <span class="action-icon" id="pause-icon" aria-hidden="true">Ⅱ</span>
+            <span id="pause-label">暂停</span>
+          </button>
+          <button class="action" type="button" id="btn-reset">
+            <span class="action-icon" aria-hidden="true">↺</span>
+            <span>重置视角</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="hint" aria-hidden="true">
+        拖拽旋转 <span>·</span> 滚轮缩放 <span>·</span> 右键平移
+      </div>
+      <a class="license" href="./THIRD_PARTY_NOTICES.md" target="_blank" rel="license">
+        MIT · BUILT ON THREE.JS
+      </a>
+
+      <div class="boot" id="boot">
+        <div class="boot-inner">
+          <div class="boot-mark">ZS<span>js</span></div>
+          <div class="boot-track"><i></i></div>
+          <p class="boot-status" id="boot-status">正在初始化 WebGL2 运行时</p>
+          <p class="boot-meta">THREE.JS r187 / ZSJS CORE</p>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript">ZSjs 演示需要启用 JavaScript。</div>
+      </noscript>
+    </main>
+    <script type="module" src="./assets/zsjs-demo.js"></script>
+  </body>
+</html>
